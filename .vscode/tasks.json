@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-G Ninja",
+        "-S .",
+        "-B build"
+      ]
+    },
+    {
+      "label": "build",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build"
+      ],
+      "dependsOn": "configure",
+    },
+    {
+      "label": "run",
+      "command": "build/constudio",
+      "args": [
+      ],
+      "dependsOn": "build",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
